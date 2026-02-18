@@ -1,0 +1,282 @@
+
+
+* {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(226, 244, 255, 0.685);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.container1 {
+    max-width: 80%;
+    margin: auto auto;
+    background: rgba(226, 244, 255, 0.685);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.container2 {
+    max-width: 70%;
+    margin: auto auto;
+    background: rgba(226, 244, 255, 0.685);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+
+.info {
+    max-width: 500px;
+    margin: 10px;
+    background: rgb(195, 217, 242);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+header h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #0dcaf0; /* bootstrap info krāsa */
+    margin-top: 8px;
+}
+
+
+
+h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+input[type="text"], input[type="number"], input[type="date"], select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+
+/* Elastīgs divu kolonnu izkārtojums formām */
+.form-row {
+    display: flex;
+    gap: 15px; /*attālums starp kolonām */
+}
+
+.form-col {
+    flex: 1;  /*katrs aizņem vienādu platumu */
+}
+
+.form-col label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+    }
+}
+
+
+button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: none;
+    background: #6d9ddb;
+    color: white;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c70c9;
+}
+
+.radio-group, .checkbox-group {
+    margin-top: 15px;
+}
+
+.radio-group label, .checkbox-group label {
+    display: block;
+    margin-bottom: 6px;
+    cursor: pointer;
+}
+
+
+/* Tabulas pamata stils projektu pārskatam */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: rgb(108, 196, 247);
+    text-align: left;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: rgb(216, 235, 252);
+}
+
+/* Ikonas */
+.icon {
+    font-size: 18px;
+    margin-right: 8px;
+    text-decoration: none;
+}
+
+.icon:hover {
+    opacity: 0.6;
+}
+
+
+a.pass {
+    text-decoration: none;
+    color: #414141;
+}
+
+
+.info-icon {
+    font-size: 30px;
+}
+
+
+/* CSS: sākotnēji slēpt tekstu */
+.icon-container .info-text {
+    display: none;
+    position: absolute;
+    top: 120%; /* parādās zem ikonas*/
+    left: 150%;
+    transform: translateX(-50%);
+    width: 300px;
+    padding: 10px;
+    background: #10449dbb;
+    color: white;
+    border-radius: 8px;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Parādīt tekstu, kad kursors ir uz ikonas */
+.icon-container:hover .info-text {
+    display: block;
+}
+
+.info-text p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+
+.back {
+    display: inline-block;
+    margin-top: 15px;
+    color: #555;
+    text-decoration: none;
+}
+ 
+
+
+/* _______ Tumšais režīms_______*/
+
+/* Tumšais režīms tiek aktivizēts, kad body elementam tiek pievienota klase "dark" */
+body.dark {
+    background: linear-gradient(to bottom, #0b0c2a, #1b1c4a);
+    color: #e0e0ff;
+}
+
+body.dark h2 {
+    color: #c5d6ff;
+}
+
+body.dark .container,
+body.dark .container1,
+body.dark .container2,
+body.dark .info {
+    background: rgba(30, 42, 105, 0.9);
+}
+
+body.dark input[type="text"],
+body.dark input[type="number"],
+body.dark input[type="date"],
+body.dark select {
+    background: #1e2240;
+    color: #e0e0ff;
+    border: 1px solid #444c70;
+}
+
+body.dark table th {
+    background: #5153a0;
+    color: #f0f8ff;
+}
+
+body.dark table td {
+    border-color: #7a7fb8;
+    color: #e0e0ff;
+}
+
+body.dark table tr:hover {
+    background: rgb(125, 115, 216);
+    color: #ffffff;
+}
+
+/* Tumšā režīma poga */
+/* Fiksēta pozīcija, lai poga vienmēr būtu redzama */
+.theme-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;  /* pārliecinos, ka poga vienmēr virs citiem elementiem */
+    background: #1a1f3a;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;  /* palielināts padding, lai vieglāk nospiest */
+    border-radius: 20px;
+    cursor: pointer;
+    display: flex;     /* lai visa poga būtu klikšķa laukums */
+    align-items: center;
+    justify-content: center;
+}
+
+
+body.dark .theme-toggle {
+    background: #f5f5f5;
+    color: #0b0c2a;
+}
+
+
+body.dark a.pass {
+    color: #dfebf5;
+}

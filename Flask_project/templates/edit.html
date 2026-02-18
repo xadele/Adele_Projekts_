@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="container">
+    <h2>Rediģēt projektu</h2>
+
+<!-- project[x] indeksi atbilst kolonnas secībai datubāzes tabulā -->
+ 
+    <form method="post">
+        <!--project[1] apzīmē client_name kolonnu no datubāzes.-->
+        Klienta vārds:
+        <input type="text" name="client" value="{{ project[1] }}"><br><br>
+
+        <!-- project[6] ir cenas lauks (price) no projects tabulas -->
+        Cena:
+        <input type="number" step="0.01" name="price" value="{{ project[6] }}"><br><br>
+
+        <button type="submit">Saglabāt</button>
+    </form>
+
+    <br>
+    <a href="/projects">⬅️ Atpakaļ</a>
+</div>
+
+{% endblock %}

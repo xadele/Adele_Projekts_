@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+{% block body %}
+
+
+<div class="container1">
+
+    <div class="icon-container" style="position: relative; display: inline-block;">
+        <span class="info-icon">🗺️🧭</span>
+        <div class="info-text">
+            <p>
+                Šajā mājaslapā vari apskatīt dažādu pasaules valstu informāciju: karogu, nosaukumu, galvaspilsētu, valodas, reģionu, iedzīvotāju skaitu un platību.
+            </p>
+            <p>
+                Meklēšanas lodziņš ļauj ātri atrast konkrētu valsti pēc nosaukuma.
+            </p>
+            <p>
+                Tāpat vari pievienot savus tulkošanas projektus, ierakstot klienta vārdu, avota un mērķa valodu, cenu un termiņu. Projekti tiek saglabāti datubāzē, un pārskatā vari redzēt visu projektu statusu, kopējo summu un atzīmēt izpildītos projektus, kas palīdz efektīvi plānot un pārvaldīt darbu.
+            </p>
+        </div>
+    </div>
+
+<h2 class="mb-4 text-center">🌍 Valstu dati</h2>
+
+<!-- Meklēšana -->
+<div class="search-bar text-center mb-4">
+    <!--Meklēšanas lauks filtrē valstis ar JavaScript -->
+    <input type="text" id="searchInput" placeholder="Meklēt valsti..." class="form-control w-50 mx-auto">
+</div>
+
+<!-- Valstu kartes konteiners -->
+<div class="container">
+    <div class="row" id="countriesContainer">
+        {% for country in countries %}
+        <div class="col-md-4 mb-4 country-card">
+            <div class="card shadow">
+                <img src="{{ country.flags.png }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ country.name.common }}</h5>
+                    {% if country.capital %}
+                    <p class="card-text"><strong>Galvaspilsēta:</strong> {{ country.capital[0] }}</p>
+                    {% endif %}
+                    {% if country.languages %}
+                    <p class="card-text"><strong>Valodas:</strong> {{ country.languages | join(", ") }}</p>
+                    {% endif %}
+                    <p class="card-text"><strong>Reģions:</strong> {{ country.region }}</p>
+                    <p class="card-text"><strong>Iedzīvotāji:</strong> {{ country.population }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Vienkārša meklēšana jeb vienkārša filtrēšana bez servera pieprasījuma.
+    // Pārbauda, vai ievadītais teksts sakrīt ar valsts nosaukumu.
+    const searchInput = document.getElementById("searchInput");
+    searchInput.addEventListener("keyup", function() {
+        const filter = searchInput.value.toLowerCase();
+        const cards = document.querySelectorAll(".country-card");
+        cards.forEach(card => {
+            const name = card.querySelector(".card-title").textContent.toLowerCase();
+            if(name.includes(filter)){
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+</script>
+
+
+</div>
+{% endblock %}

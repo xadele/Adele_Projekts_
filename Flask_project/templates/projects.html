@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="container">
+    <h2>Projekti</h2>
+
+
+    <div class="summary">
+        <p>Kopējā summa: {{ total_sum }} €</p>
+        <p>Aktīvie projekti: {{ active }}</p>
+        <p>Pabeigto projektu summa: {{ completed_sum }} €</p>
+    </div>
+    
+
+    <table>
+    <tr>
+        <th>Klients</th>
+        <th>Valodas</th>
+        <th>Cena</th>
+        <th>Termiņš</th>
+        <th>Pabeigts</th>
+        <th>Rediģēt</th>
+        <th>Dzēst</th>
+    </tr>
+
+    {% for project in projects %}
+    <tr>
+        <td>{{ project.client_name }}</td>
+
+        <td>
+            <!--Ja projektam ir izvēlēta valoda no datubāzes, tiek rādīts tās nosaukums (source_name / target_name).
+                Bet, ja izvēlēts "Cits", tad tiek izmantota custom vērtība.-->
+            {{ project.source_name or project.custom_source }}
+            -
+            {{ project.target_name or project.custom_target }}
+        </td>
+
+        <td>{{ project.price }} €</td>
+
+        <td>{{ project.start_date }} - {{ project.end_date }}</td>
+
+        <td>
+            <!--Form ļauj mainīt projekta statusu (pabeigts / aktīvs).
+                Checkbox automātiski nosūta POST pieprasījumu uz /complete/<id> -->
+            <form action="/complete/{{ project.id }}" method="post">
+                <input type="checkbox"
+                onchange="this.form.submit()"
+                {% if project.completed %} checked {% endif %}>
+            </form>        
+        </td>
+        
+
+        <td><a href="/edit/{{ project.id }}" class="icon">✏️</a></td>
+        <td><a href="/delete/{{ project.id }}" class="icon">🗑️</a></td>
+    </tr>
+    {% endfor %}
+    </table>
+
+    <br>
+    <a href="/index" class="pass">⬅️ Jauns projekts</a>
+</div>
+
+{% endblock %}

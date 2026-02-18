@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+{% block body %}
+
+<div class="container">
+    <h2>Jauns tulkošanas projekts</h2>
+
+    <form action="/add" method="post">
+        <input type="text" name="client" placeholder="Klienta vārds" required><br><br>
+
+    <div class="form-row">
+        <div class="form-col">
+            <label>No:</label>
+                <select name="source">
+
+                <!--lang[0] ir valodas ID (primary key), lang[1] ir valodas nosaukums no languages tabulas -->
+                {% for lang in languages %}
+                <option value="{{ lang[0] }}">{{ lang[1] }}</option>
+                {% endfor %}
+                <!--Ja izvēlēts "Cits", lietotājs var ievadīt savu valodu ievades tekstlaukā -->
+                <option value="">Cits</option>
+            </select>
+            <input type="text" name="custom_source" placeholder="Ja cita valoda"><br><br>
+        </div>
+
+        <div class="form-col">
+            Uz:
+            <select name="target">
+                {% for lang in languages %}
+                <option value="{{ lang[0] }}">{{ lang[1] }}</option>
+                {% endfor %}
+                <option value="">Cits</option>
+            </select>
+            <input type="text" name="custom_target" placeholder="Ja cita valoda"><br><br>
+        </div>
+    </div>
+
+
+            Cena (€): <input type="number" step="0.01" name="price"><br><br>
+
+        <div class="form-row">
+            <div class="form-col">
+                <label>No datuma:</label>
+                <!--Projekta sākuma un beigu datumi tiek saglabāti datubāzē kā TEXT formāts (YYYY-MM-DD) -->
+                <input type="date" name="start">
+            </div>
+            <div class="form-col">
+                <label>Līdz datumam:</label>
+                <input type="date" name="end">
+            </div>
+        </div>
+
+            <button type="submit">Saglabāt</button>
+        </form>
+
+        <br>
+        <a href="/projects" class="pass">📂 Skatīt projektus</a>
+
+</div>
+    {% endblock %}
